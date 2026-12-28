@@ -319,3 +319,40 @@ html,body{overflow-x:clip}
 .archive-layout .archive-callout:last-child{margin-bottom:0}
 .archive-layout .archive-figure:only-child{grid-column:1/-1}
 .archive-layout .archive-sketch .archive-visual img{mix-blend-mode:multiply}
+
+/* Image-led editorial rhythm, with native proportions, aligned rows and selective fillets. */
+.archive-layout .editorial-gallery{display:flex;flex-direction:column;gap:clamp(20px,2.6vw,36px);align-items:center}
+.archive-layout .editorial-row{display:grid;grid-template-columns:var(--columns);align-items:start;gap:clamp(12px,1.4vw,22px);width:100%;max-width:var(--row-cap);margin-inline:auto}
+.archive-layout .editorial-row>.archive-figure{grid-column:auto;display:flex;width:100%;max-width:none;justify-self:stretch;min-width:0}
+.archive-layout .editorial-row .archive-visual{margin:0;max-width:none;min-width:0}
+.archive-layout .editorial-row .archive-visual img{width:100%;height:auto;max-height:none;object-fit:contain;display:block}
+.archive-layout .editorial-row .image-photo .archive-visual,.archive-layout .editorial-row .image-cropped-square .archive-visual{border-radius:clamp(6px,1vw,14px);overflow:hidden}
+.archive-layout .editorial-row.row-1 .image-photo .archive-visual{border-radius:clamp(12px,1.7vw,24px)}
+.archive-layout .editorial-row .image-document .archive-visual{border-radius:0;overflow:visible}
+.archive-layout .editorial-row .image-floating .archive-visual{border-radius:0;overflow:visible;isolation:isolate}
+.archive-layout .editorial-row.row-1 .image-floating{margin-block:10px}
+.archive-layout .editorial-row .image-cropped-square .archive-visual{aspect-ratio:1;overflow:hidden;border-radius:clamp(12px,2vw,28px)}
+.archive-layout .editorial-row .image-cropped-square .archive-visual img{height:100%;width:100%;object-fit:cover;object-position:center}
+.archive-layout .editorial-row figcaption{margin-top:10px;padding-top:0;border-top:0;max-width:50ch;font-size:13px;line-height:1.45}
+.archive-layout .editorial-row.row-1 figcaption{padding-inline:2px}
+.archive-layout .archive-grid.editorial-gallery+.archive-grid.editorial-gallery{margin-top:clamp(16px,2.6vw,36px)}
+.archive-layout .archive-media .editorial-row{gap:14px}
+.archive-layout .archive-media .row-portrait{max-width:480px}
+.archive-layout .archive-media .editorial-row.row-2 .image-floating{align-self:center}
+.archive-layout .archive-sketch .editorial-row .archive-visual img{mix-blend-mode:multiply;max-height:none}
+.archive-layout .editorial-row.row-sketchbook{align-items:center}
+.archive-layout .editorial-row.row-sketchbook .archive-visual{overflow:visible}
+.archive-layout .row-collection{gap:clamp(9px,1.4vw,20px)}
+/* Mobile keeps adjacent detail photos paired but gives long technical imagery room to read. */
+@media(max-width:650px){
+ .archive-layout .editorial-gallery{gap:20px}
+ .archive-layout .editorial-row{gap:12px;max-width:100%;align-items:start}
+ .archive-layout .editorial-row.row-3,.archive-layout .editorial-row.row-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .archive-layout .editorial-row.row-3>.archive-figure:first-child{grid-column:1/-1;max-width:460px;justify-self:center}
+ .archive-layout .editorial-row.row-3.row-collection>.archive-figure:first-child{max-width:100%}
+ .archive-layout .editorial-row.row-2.row-mixed{grid-template-columns:minmax(0,1fr)}
+ .archive-layout .editorial-row.row-2.row-mixed>.archive-figure{max-width:100%}
+ .archive-layout .editorial-row .archive-visual{aspect-ratio:var(--frame)}
+ .archive-layout .editorial-row .image-floating .archive-visual,.archive-layout .editorial-row .image-document .archive-visual{aspect-ratio:auto}
+ .archive-layout .editorial-row figcaption{font-size:12px;margin-top:6px}
+}
