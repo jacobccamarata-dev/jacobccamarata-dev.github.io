@@ -34,6 +34,6 @@ Official guides:
 - `assets/`: All local photographs and renderings.
 - `.nojekyll`: Prevents Jekyll processing in GitHub Pages.
 
-The six case studies include the original project text and all 224 distinct original project images, arranged into numbered chapters and responsive galleries. The images are web-optimized copies; retain original high-resolution project files separately. Check team member credits, captions, concept claims, imagery and permissions before public launch. The contact link opens a visitor's email application (there is no hosted form). No videos, external analytics or resume file are included in this initial version.
+The six case studies are curated from the original portfolio, with selected storytelling imagery, condensed research, emphasis on key design insights, numbered chapters, and responsive galleries. The previously imported project images remain in assets for future edits. The images are web-optimized copies; retain original high-resolution project files separately. Check team member credits, captions, concept claims, imagery and permissions before public launch. The contact link opens a visitor's email application (there is no hosted form). No videos, external analytics or resume file are included in this initial version.
 
 Original source: https://www.jacobcamaratadesign.com/portfolio
