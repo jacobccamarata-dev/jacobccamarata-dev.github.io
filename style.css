@@ -450,3 +450,7 @@ html,body{overflow-x:clip}
 /* Illustrator credit below the image, opposite the existing caption. */
 .case-lift .lift-figure figcaption.lift-caption-credited{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;max-width:none}
 .case-lift .lift-sketch-credit{margin-left:auto;color:#686e70;font-size:clamp(10px,.8vw,13px);line-height:1.2;font-weight:400;text-align:right;white-space:nowrap}
+
+/* LIFT research source note sits directly below its heading. */
+.case-lift .lift-insights-heading{margin-bottom:7px}
+.case-lift .lift-insights-source{font-size:clamp(14px,1.4vw,18px);font-weight:400;color:#72797d;line-height:1.45;margin:0 0 22px}
