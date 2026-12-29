@@ -376,3 +376,5 @@ html,body{overflow-x:clip}
 .studio-model-controls button:hover,.studio-model-controls button:focus-visible{border-color:var(--accent);color:var(--accent)}
 .studio-model-zoom button[aria-label]{font-size:20px;min-width:42px;padding:4px 10px}
 @media(max-width:650px){.studio-model-stage{height:clamp(325px,82vw,440px)}.studio-model-heading{gap:10px}.studio-model-instructions{font-size:12px}.studio-model-controls button{padding:6px 10px}.studio-model-controls{gap:8px}.studio-model-zoom{gap:5px}}
+
+#studio-model{scroll-margin-top:100px}

@@ -44,6 +44,7 @@
   function ortho(l,r,b,t,n,f){return new Float32Array([2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1])}
   const vertex=`#version 300 es
     precision highp float;
+    precision highp int;
     layout(location=0) in vec3 aPos;
     layout(location=1) in vec2 aNorm;
     uniform vec3 uMin,uExtent;
@@ -60,6 +61,7 @@
     }`;
   const fragment=`#version 300 es
     precision highp float;
+    precision highp int;
     in vec3 vWorld,vN; in vec4 vShadow;
     out vec4 frag;
     uniform vec3 uColor,uEye,uLightDir;
@@ -82,7 +84,7 @@
       float vis=shadows(n);
       if(uFloor==1){
         // A soft contact layer plus directional cast shadow, fading to the page background.
-        float contact=exp(-pow((vWorld.x+.045)/.39,4.)-pow((vWorld.z+.139)/.09,2.))*.15;
+        float contact=exp(-pow(abs((vWorld.x+.045)/.39),4.)-pow(abs((vWorld.z+.139)/.09),2.))*.15;
         float fall=1.-smoothstep(.48,.98,length(vec2(vWorld.x+.04,vWorld.z+.04)));
         float alpha=clamp(((1.-vis)*.34+contact)*fall,0.,.54);
         frag=vec4(vec3(.17,.18,.19)*alpha,alpha);return;
