@@ -356,3 +356,23 @@ html,body{overflow-x:clip}
  .archive-layout .editorial-row .image-floating .archive-visual,.archive-layout .editorial-row .image-document .archive-visual{aspect-ratio:auto}
  .archive-layout .editorial-row figcaption{font-size:12px;margin-top:6px}
 }
+
+/* Studio Go interactive model, integrated with the chapter's neutral background. */
+.studio-model{margin:clamp(32px,5vw,65px) 0 clamp(40px,6vw,78px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0 15px}
+.studio-model-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.studio-model-heading h3{font-size:clamp(28px,4vw,54px);letter-spacing:-.055em;line-height:1.03;margin:9px 0 0}
+.studio-model-instructions{font-size:13px;color:var(--muted);margin:0 0 3px}
+.studio-model-stage{position:relative;width:100%;height:clamp(350px,49vw,640px);margin-top:10px;overflow:hidden;isolation:isolate}
+.studio-model-stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:none;cursor:grab;outline-offset:-4px}
+.studio-model-stage canvas:active{cursor:grabbing}
+.studio-model.model-ready canvas{opacity:1}
+.studio-model-poster{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;mix-blend-mode:multiply;transition:opacity .2s}
+.studio-model.model-ready .studio-model-poster{opacity:0;pointer-events:none}
+.studio-model-status{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;font-size:12px;color:var(--muted);text-align:center;background:var(--paper);padding:6px 10px;border-radius:5px}
+.studio-model-status[hidden],.studio-model-controls[hidden]{display:none}
+.studio-model-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.studio-model-zoom{display:flex;gap:8px;align-items:center}
+.studio-model-controls button{border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;min-height:40px;padding:8px 14px;border-radius:5px;cursor:pointer}
+.studio-model-controls button:hover,.studio-model-controls button:focus-visible{border-color:var(--accent);color:var(--accent)}
+.studio-model-zoom button[aria-label]{font-size:20px;min-width:42px;padding:4px 10px}
+@media(max-width:650px){.studio-model-stage{height:clamp(325px,82vw,440px)}.studio-model-heading{gap:10px}.studio-model-instructions{font-size:12px}.studio-model-controls button{padding:6px 10px}.studio-model-controls{gap:8px}.studio-model-zoom{gap:5px}}
