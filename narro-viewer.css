@@ -1,0 +1,11 @@
+/* Narro motion viewer: controls are scoped to this project. */ 
+#narro-model{scroll-margin-top:100px}
+.narro-model .studio-model-stage{height:clamp(370px,51vw,650px)}
+.narro-hint{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);background:rgba(249,250,251,.9);padding:7px 12px;border-radius:5px;color:var(--muted);font-size:12px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .15s}
+.narro-model.model-ready .narro-hint{opacity:1}
+.narro-model .narro-controls{gap:15px;align-items:center;flex-wrap:wrap}
+.narro-part-controls,.narro-view-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.narro-part-controls label{color:var(--muted);font-size:12px}
+.narro-part-controls select{border:1px solid var(--line);background:transparent;color:var(--ink);min-height:40px;font:inherit;font-size:13px;border-radius:5px;padding:6px 12px;max-width:100%}
+.narro-part-controls button:disabled{opacity:.5;cursor:default}
+@media(max-width:650px){.narro-model .studio-model-stage{height:clamp(330px,90vw,475px)}.narro-part-controls label{width:100%}.narro-hint{font-size:11px;max-width:96%;white-space:normal;text-align:center}.narro-part-controls,.narro-view-controls{gap:5px}}
