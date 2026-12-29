@@ -381,3 +381,10 @@ html,body{overflow-x:clip}
 
 /* Original circular JC mark; green accent is fixed site-wide. */
 .wordmark .brand-mark{display:block;width:49px;height:50px;object-fit:contain;flex:0 0 auto;border-radius:4px}.wordmark .brand-name{margin-left:12px;color:var(--ink)}\n@media(max-width:650px){.wordmark .brand-mark{width:40px;height:41px}.wordmark .brand-name{margin-left:9px}}\n
+/* Project palette — shared by numbered cards and their associated case studies. */
+.theme-burgundy,.project-card.card-narro{--accent:#742f36}
+.theme-ochre,.project-card.card-studio{--accent:#8a512c}
+.theme-plum,.project-card.card-campfyr{--accent:#554560}
+.project-card.card-chair{--accent:#244b39}
+.theme-slate,.project-card.card-camper{--accent:#315366}
+.theme-olive,.project-card.card-wood{--accent:#4b552e}
