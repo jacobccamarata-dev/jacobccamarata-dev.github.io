@@ -19,7 +19,7 @@
   const activate=id=>{if(!id)return;setGoal(1,goal[1]?0:1);setHint(id);activity()};
   partAction.addEventListener('click',()=>{activate(hovered||1);setHint(0)});
   sync();
-  const target=[0,.385,0], clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const target=[0,.375,0], clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   let gl, render, pick;
   const initial=()=>{azimuth=.56;elevation=.23;zoom=1;setGoal(1,0);sync();dirty=true;lastInput=performance.now();wake()};
   function activity(){lastInput=performance.now();dirty=true;wake()}
@@ -89,6 +89,12 @@
       if(p.x<0.||p.x>1.||p.y<0.||p.y>1.||p.z>1.)return 1.;
       float bias=max(.00065,.002*(1.-dot(n,uLightDir)));float s=0.;
       vec2 px=1./vec2(textureSize(uShadow,0));
+      if(uFloor==1){
+        for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){
+          float dep=texture(uShadow,p.xy+vec2(float(i),float(j))*px*15.).r;
+          s+=step(p.z-bias,dep);
+        }return s/25.;
+      }
       for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
         float dep=texture(uShadow,p.xy+vec2(float(i),float(j))*px*2.4).r;
         s+=step(p.z-bias,dep);
@@ -99,9 +105,9 @@
       float vis=shadows(n);
       if(uFloor==1){
         // A soft contact layer plus directional cast shadow, fading to the page background.
-        float contact=exp(-pow(abs(vWorld.x/.32),4.)-pow(abs(vWorld.z/.31),4.))*.16;
+        float contact=exp(-pow(abs(vWorld.x/.32),4.)-pow(abs(vWorld.z/.31),4.))*.10;
         float fall=1.-smoothstep(.48,.98,length(vec2(vWorld.x+.04,vWorld.z+.04)));
-        float alpha=clamp(((1.-vis)*.34+contact)*fall,0.,.54);
+        float alpha=clamp(((1.-vis)*.18+contact)*fall,0.,.30);
         frag=vec4(vec3(.17,.18,.19)*alpha,alpha);return;
       }
       vec3 base=uColor;
@@ -190,7 +196,7 @@
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
     if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Shadow framebuffer unavailable');
-    const lightDir=norm([-.8,1.45,-.65]), lightPos=target.map((v,i)=>v+lightDir[i]*2);
+    const lightDir=norm([-.75,2.1,1.2]), lightPos=target.map((v,i)=>v+lightDir[i]*2);
     const light=mul(ortho(-.85,.85,-.85,.85,.1,4),look(lightPos,target));
     function updateShadow(){
       gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,shadowSize,shadowSize);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(depth);gl.bindVertexArray(mesh);
@@ -213,7 +219,7 @@
     render=()=>{
       if(shadowDirty)updateShadow();const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.25),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-      const aspect=w/h;const radius=1.58*zoom*Math.max(1,1.05/aspect);
+      const aspect=w/h;const radius=1.85*zoom*Math.max(1,1.05/aspect);
       const eye=[target[0]+Math.sin(azimuth)*Math.cos(elevation)*radius,target[1]+Math.sin(elevation)*radius,target[2]+Math.cos(azimuth)*Math.cos(elevation)*radius];
       const vp=mul(perspective(.66,aspect,.025,12),look(eye,target));lastVP=vp;
       gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
