@@ -378,3 +378,6 @@ html,body{overflow-x:clip}
 @media(max-width:650px){.studio-model-stage{height:clamp(325px,82vw,440px)}.studio-model-heading{gap:10px}.studio-model-instructions{font-size:12px}.studio-model-controls button{padding:6px 10px}.studio-model-controls{gap:8px}.studio-model-zoom{gap:5px}}
 
 #studio-model{scroll-margin-top:100px}
+
+/* Original circular JC mark; green accent is fixed site-wide. */
+.wordmark .brand-mark{display:block;width:49px;height:50px;object-fit:contain;flex:0 0 auto;border-radius:4px}.wordmark .brand-name{margin-left:12px;color:var(--ink)}\n@media(max-width:650px){.wordmark .brand-mark{width:40px;height:41px}.wordmark .brand-name{margin-left:9px}}\n
