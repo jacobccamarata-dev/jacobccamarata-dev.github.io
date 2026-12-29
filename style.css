@@ -446,3 +446,7 @@ html,body{overflow-x:clip}
 .theme-home .button:not(.outline):hover{color:white}
 .theme-home button:focus-visible,.theme-home a:focus-visible{outline-color:var(--accent-text)}
 .footer .foot-bottom,.footer .footer-main p{opacity:1}
+
+/* Discreet illustrator credit, aligned inside the bottom-left of LIFT sketch images. */
+.case-lift .lift-credited-sketch{position:relative}
+.case-lift .lift-sketch-credit{position:absolute;left:clamp(8px,1vw,14px);bottom:clamp(7px,.8vw,12px);color:#686e70;font-size:clamp(10px,.8vw,13px);line-height:1.2;font-weight:400;text-align:left;pointer-events:none}
