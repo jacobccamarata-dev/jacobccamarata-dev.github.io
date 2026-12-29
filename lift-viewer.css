@@ -1,0 +1,10 @@
+/* Interactive LIFT chair, using the portfolio's existing model stage. */
+#lift-model{scroll-margin-top:100px}
+.lift-model .studio-model-stage{height:clamp(410px,52vw,690px)}
+.lift-model .studio-model-heading h3 span{color:var(--accent)}
+.lift-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(249,250,251,.92);border-radius:5px;color:var(--muted);font-size:12px;padding:7px 12px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .15s}
+.lift-model.model-ready .lift-hint{opacity:1}
+.lift-model .studio-model-controls{gap:12px;align-items:center}
+.lift-model .lift-mode-button{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.lift-model .lift-mode-button:hover,.lift-model .lift-mode-button:focus-visible{color:#fff;background:#273855;border-color:#273855}
+@media(max-width:650px){.lift-model .studio-model-stage{height:clamp(345px,90vw,480px)}.lift-hint{max-width:95%;font-size:11px;white-space:normal;text-align:center}.lift-model .studio-model-controls{justify-content:flex-start}}
